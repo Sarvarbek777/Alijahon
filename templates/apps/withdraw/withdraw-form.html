@@ -1,0 +1,132 @@
+{% extends 'apps/base/base-page.html' %}
+{% load humanize %}
+{% load custom_tags %}
+{% block body %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="container">
+                <br>
+                <div class="row">
+                    <div class="col-sm-6 p-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Mening hisobim</h5>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Asosiy balansda: {{ request.user.balance|intcomma }} so'm</h5>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-sm-6 p-4">
+                        <div class="card">
+                            <div class="card-header">
+                                {% if messages %}
+                                    {% for message in messages %}
+                                        <h4 style="color: red">{{ message }}</h4>
+                                    {% endfor %}
+
+                                {% endif %}
+                                <h5>To'lovga sorov berish formasi</h5>
+                            </div>
+                            <div class="tab-content" id="nav-tabContent">
+                                <div class="tab-pane fade show active" id="nav-money" role="tabpanel"
+                                     aria-labelledby="nav-money-tab">
+                                    <form class="card-body" action="{% url 'withdraw-form' %}" method="post">
+                                        {% csrf_token %}
+                                        <div class="form-group">
+                                            Karta raqami
+                                            <input type="text" name="card_number"
+                                                   class="form-control"
+                                                   placeholder="**** **** **** ****"
+                                                   maxlength="19"
+                                                   id="card_number_id" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            Amount <input type="number" name="amount" class="form-control"
+                                                          placeholder="Miqdorini kiriting" required="" id="id_amount">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <select name="type" class="form-control class-type" style="display: none;"
+                                                    id="id_type">
+                                                <option value="money">Pul</option>
+
+                                            </select>
+                                        </div>
+
+                                        <input type="submit" value="Tasdiqlash" class="btn btn-primary mt-2">
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+                <br>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Sana</th>
+                            <th>Hisob raqam</th>
+                            <th>Summa</th>
+                            <th>Holat</th>
+                            <th>Xabar</th>
+                            <th>To'lov chek</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% if not withdraws %}
+                            <tr class="text-center">
+                                <td colspan="6">Hozircha sizda pul yechish sorovlari mavjud emas</td>
+                            </tr>
+                        {% else %}
+                            {% for withdraw in withdraws %}
+                                <tr class="text-center">
+                                    <td>{{ withdraw.withdraw_at }}</td>
+                                    <td>{{ withdraw.card_number|custom_intcomma }}</td>
+                                    <td>{{ withdraw.amount }}</td>
+                                    <td>{{ withdraw.status }}</td>
+                                    <td>
+                                        {% if withdraw.message %}
+                                            {{ withdraw.message }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if withdraw.pay_check %}
+                                            <a href="{{ withdraw.pay_check.url }}"><img
+                                                    src="{{ withdraw.pay_check.url }}" alt="PayCheck"
+                                                    style="max-width: 30px;"></a>
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        const inputNumber = document.getElementById('card_number_id');
+
+        inputNumber.addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || '';
+            e.target.value = formattedValue;
+        });
+    </script>
+{% endblock %}

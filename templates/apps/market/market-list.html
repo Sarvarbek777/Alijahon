@@ -1,0 +1,667 @@
+{#{% extends 'apps/base/base-page.html' %}#}
+{#{% load i18n %}#}
+{#{% load humanize %}#}
+{#{% block body %}#}
+{#    <div class="card mb-3">#}
+{#        <div class="card-body">#}
+{#            <!-- Modal -->#}
+{#            <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"#}
+{#                 aria-hidden="true">#}
+{#                <div class="modal-dialog" role="document">#}
+{#                    <div class="modal-content">#}
+{#                        <div class="modal-header">#}
+{#                            <h5 class="modal-title" id="exampleModalLabel">Oqim yaratish</h5>#}
+{#                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">#}
+{#                                <span aria-hidden="true">×</span>#}
+{#                            </button>#}
+{#                        </div>#}
+{#                        <div class="modal-body">#}
+{#                            <form method="POST" action="{% url 'thread-form' %}" class="form-class">#}
+{#                                {% csrf_token %}#}
+{#                                <input name="product" type="hidden" id="hidden_product" value="test">#}
+{##}
+{#                                Oqim nomi <input type="text" name="name" class="form-control" placeholder=""#}
+{#                                                 mt-2="Oqim uchun nom kiriting" required="" id="id_title">#}
+{##}
+{#                                Chegirma <input type="text" name="discount" class="form-control" placeholder=""#}
+{#                                                mt-2="Chegirma miqdori: {{ product.benefit }} so'mgacha"#}
+{#                                                id="id_discount">#}
+{##}
+{#                                <input type="submit" class="btn btn-primary mt-4" value="Oqim yaratish">#}
+{#                            </form>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#            <div class="container">#}
+{#            {% if messages %}#}
+{#                {% for message in messages %}#}
+{#                    <h3 style="color: red">{{ message }} </h3>#}
+{##}
+{#                {% endfor %}#}
+{##}
+{##}
+{#            {% endif %}#}
+{#                <br>#}
+{#                <br>#}
+{#                <h3 class="text-center"> Hozirda sotuvda bor <br> mahsulotlar </h3>#}
+{#                <br>#}
+{##}
+{#                <div class="container border-bottom-4">#}
+{#                    <div class="header_tab_menu">#}
+{#                        <div class="header_menu" style="overflow: auto">#}
+{#                            <a href="{% url 'market-list' %}" class="btn btn-default {% if not c_slug %}active{% endif %} "> Hammasi </a>#}
+{#                            <a href="{% url 'market-list' %}?category_slug=top" class="btn btn-default {% if c_slug == 'top' %}active{% endif %} "> Top#}
+{#                                tovarlar </a>#}
+{#                            {% for category in categories %}#}
+{#                                <a href="{% url 'market-list' %}?category_slug={{ category.slug }}"#}
+{#                                   class="btn btn-default {% if c_slug == category.slug %}active{% endif %} ">{{ category.name }}</a>#}
+{#                            {% endfor %}#}
+{##}
+{##}
+{#                        </div>#}
+{##}
+{#                        <div class="row mt-5">#}
+{##}
+{#                            {% for product in products %}#}
+{#                                <div class="col-sm-4 p-2">#}
+{#                                    <div class="card">#}
+{#                                        <a href="{% url 'order-form' product.slug %}" target="_blank">#}
+{#                                            <img class="card-img-top" src="{{ product.image.url }}"#}
+{#                                                 alt="Baxtli hayot sari !!!" style="height: 250px">#}
+{#                                        </a>#}
+{#                                        <div class="card-body">#}
+{#                                            <h5 class="card-title">#}
+{#                                                <a href="{% url 'order-form' product.slug %}" target="_blank">#}
+{#                                                    {{ product.name }}#}
+{#                                                </a>#}
+{#                                            </h5>#}
+{#                                            <p class="text-muted"> {{ product.price|floatformat:'0'|intcomma }}#}
+{#                                                so'm </p>#}
+{#                                        </div>#}
+{##}
+{#                                        <ul class="list-group list-group-flush">#}
+{#                                            <li class="list-group-item">{% translate 'Pay:' %}:#}
+{#                                                <strong>{{ product.seller_price }} </strong></li>#}
+{##}
+{#                                            <li class="list-group-item">{% translate 'Reserve:' %}:#}
+{#                                                <strong> {{ product.quantity }} {% translate 'piece' %} </strong>#}
+{#                                            </li>#}
+{##}
+                                            {#                                            <li class="list-group-item">Chegirma: <strong> Yuq </strong>#}
+                                            {#                                            </li>#}
+{##}
+{#                                        </ul>#}
+{##}
+{#                                        <!-- <form method="post"> <input type="hidden" name="csrfmiddlewaretoken" value="51QcbJwh2pZU1PJjJGo97Owa6ofwVc5sp265bA0848VjrpOeOrW4xvr4nE5foSG6"> <input type="hidden" name="product_id" value="552"> <input type="submit" value="Oqim yaratish" class="btn btn-primary"> </form> -->#}
+{##}
+{#                                        <a href="https://t.me/Alijahon_bot/{{ product.message_id }}"#}
+{#                                           class="btn bg-danger text-white mt-2">Reklama#}
+{#                                            Posti</a>#}
+{#                                        <button class="btn btn-primary btn_open_modal mt-2" data-benefit="{{ product.seller_price }}" type="button"#}
+{#                                                data-bs-toggle="modal"#}
+{#                                                data-bs-target="#exampleModal" name="{{ product.pk }}">#}
+{#                                            Oqim yaratish#}
+{#                                        </button>#}
+{#                                        <a href="{% url 'order-form' product.slug %}"#}
+{#                                           class="btn bg-danger text-white mt-2">Batafsil</a>#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                            {% endfor %}#}
+{##}
+{##}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#{% endblock %}#}
+
+{% extends 'apps/base/base-page.html' %}
+{% load i18n %}
+{% load humanize %}
+
+{% block body %}
+    <!-- Modern Stream Creation Modal -->
+    <div class="modal fade" id="streamModal" tabindex="-1" aria-labelledby="streamModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title d-flex align-items-center" id="streamModalLabel">
+                        <i class="fas fa-stream me-2"></i>
+                        Yangi Oqim Yaratish
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form method="POST" action="{% url 'thread-form' %}" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        <input name="product" type="hidden" id="hidden_product" value="test">
+
+                        <div class="mb-4">
+                            <label for="stream_name" class="form-label fw-bold">
+                                <i class="fas fa-tag me-2 text-primary"></i>Oqim nomi
+                            </label>
+                            <input type="text"
+                                   name="name"
+                                   class="form-control form-control-lg"
+                                   id="stream_name"
+                                   placeholder="Oqim uchun nom kiriting"
+                                   required>
+                            <div class="invalid-feedback">
+                                Iltimos, oqim nomini kiriting
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="discount_amount" class="form-label fw-bold">
+                                <i class="fas fa-percentage me-2 text-success"></i>Chegirma miqdori
+                            </label>
+                            <div class="input-group">
+                                <input type="number"
+                                       name="discount"
+                                       class="form-control form-control-lg"
+                                       id="discount_amount"
+                                       placeholder="0"
+                                       min="0">
+                                <span class="input-group-text">so'm</span>
+                            </div>
+                            <div class="form-text">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Maksimal chegirma: <span id="max_discount" class="fw-bold text-success"></span> so'm
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-plus me-2"></i>
+                                Oqim yaratish
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4">
+        <!-- Alert Messages -->
+        {% if messages %}
+            <div class="alert-container mb-4">
+                {% for message in messages %}
+                    <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Hero Section -->
+        <div class="hero-section text-center mb-5">
+            <div class="hero-content">
+                <h1 class="display-4 fw-bold text-primary mb-3">
+                    <i class="fas fa-store me-3"></i>
+                    Sotuvda Mavjud Mahsulotlar
+                </h1>
+                <p class="lead text-muted">Eng yaxshi mahsulotlarni tanlang va o'z oqimingizni yarating</p>
+            </div>
+        </div>
+
+        <!-- Category Navigation -->
+        <div class="category-nav-container mb-5">
+            <div class="category-nav-wrapper">
+                <div class="category-nav">
+                    <a href="{% url 'market-list' %}"
+                       class="category-btn {% if not c_slug %}active{% endif %}">
+                        <i class="fas fa-th-large me-2"></i>Hammasi
+                    </a>
+                    <a href="{% url 'market-list' %}?category_slug=top"
+                       class="category-btn {% if c_slug == 'top' %}active{% endif %}">
+                        <i class="fas fa-fire me-2"></i>Top Mahsulotlar
+                    </a>
+                    {% for category in categories %}
+                        <a href="{% url 'market-list' %}?category_slug={{ category.slug }}"
+                           class="category-btn {% if c_slug == category.slug %}active{% endif %}">
+                            <i class="fas fa-folder me-2"></i>{{ category.name }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid">
+            {% for product in products %}
+                <div class="product-card-wrapper">
+                    <div class="product-card">
+                        <!-- Product Image -->
+                        <div class="product-image-container">
+                            <a href="{% url 'order-form' product.slug %}" target="_blank">
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product.name }}"
+                                     class="product-image">
+                            </a>
+                            <div class="product-badge">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Product Info -->
+                        <div class="product-info">
+                            <h5 class="product-title">
+                                <a href="{% url 'order-form' product.slug %}" target="_blank">
+                                    {{ product.name }}
+                                </a>
+                            </h5>
+                            <div class="product-price">
+                                <span class="price-amount">{{ product.price|floatformat:'0'|intcomma }}</span>
+                                <span class="price-currency">so'm</span>
+                            </div>
+                        </div>
+
+                        <!-- Product Stats -->
+                        <div class="product-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-money-bill-wave text-success"></i>
+                                <div class="stat-content">
+                                    <span class="stat-label">{% translate 'Pay:' %}</span>
+                                    <span class="stat-value">{{ product.seller_price }} so'm</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-boxes text-primary"></i>
+                                <div class="stat-content">
+                                    <span class="stat-label">{% translate 'Reserve:' %}</span>
+                                    <span class="stat-value">{{ product.quantity }} {% translate 'piece' %}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="product-actions">
+                            <a href="https://t.me/Alijahon_bot/{{ product.message_id }}"
+                               class="btn btn-outline-primary btn-action">
+                                <i class="fas fa-bullhorn me-2"></i>
+                                Reklama
+                            </a>
+                            <button class="btn btn-primary btn-action btn_open_modal"
+                                    data-benefit="{{ product.seller_price }}"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#streamModal"
+                                    data-product="{{ product.pk }}">
+                                <i class="fas fa-stream me-2"></i>
+                                Oqim yaratish
+                            </button>
+                            <a href="{% url 'order-form' product.slug %}"
+                               class="btn btn-success btn-action">
+                                <i class="fas fa-eye me-2"></i>
+                                Batafsil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --shadow-strong: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .hero-section {
+            padding: 60px 0;
+            background: var(--primary-gradient);
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .hero-content h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .category-nav-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 40px;
+        }
+
+        .category-nav {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .category-btn {
+            display: flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: #f8f9fa;
+            color: #6c757d;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .category-btn:hover {
+            background: var(--primary-gradient);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .category-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-light);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .product-image-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-gradient);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .product-info {
+            padding: 20px 20px 15px;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-title a {
+            color: #2d3748;
+            text-decoration: none;
+        }
+
+        .product-title a:hover {
+            color: #667eea;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .price-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #48bb78;
+        }
+
+        .price-currency {
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .product-stats {
+            padding: 0 20px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-content {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            padding: 20px;
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary.btn-action {
+            background: var(--primary-gradient);
+            border-color: transparent;
+        }
+
+        .btn-outline-primary.btn-action {
+            background: transparent;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline-primary.btn-action:hover {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-success.btn-action {
+            background: var(--success-gradient);
+            border-color: transparent;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--primary-gradient);
+            border: none;
+            padding: 20px 30px;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-label {
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            padding: 15px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 10px;
+            }
+
+            .hero-section {
+                padding: 40px 20px;
+                margin: 0 10px 30px;
+            }
+
+            .category-nav {
+                justify-content: flex-start;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .category-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            .product-card {
+                border-radius: 15px;
+            }
+
+            .product-image-container {
+                height: 200px;
+            }
+        }
+    </style>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal product selection
+            document.querySelectorAll('.btn_open_modal').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product');
+                    const benefit = this.getAttribute('data-benefit');
+
+                    document.getElementById('hidden_product').value = productId;
+                    document.getElementById('max_discount').textContent = benefit;
+
+                    // Set max value for discount input
+                    const discountInput = document.getElementById('discount_amount');
+                    discountInput.setAttribute('max', benefit);
+                });
+            });
+
+            // Form validation
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+
+            // Smooth scrolling for category navigation
+            document.querySelectorAll('.category-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Add loading state
+                    this.style.opacity = '0.7';
+                    setTimeout(() => {
+                        this.style.opacity = '1';
+                    }, 300);
+                });
+            });
+        });
+    </script>
+{% endblock %}

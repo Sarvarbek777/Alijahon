@@ -1,0 +1,791 @@
+{#{% extends 'apps/base/base-page.html' %}#}
+{##}
+{#{% block body %}#}
+{#	<div class="card mb-3">#}
+{#    <div class="card-body">#}
+{#        <div class="container">#}
+{#            <div class="container border-bottom-4">#}
+{#                <div class="header_tab_menu">#}
+{#                    <div class="header_menu" style="overflow: auto">#}
+{#                        <a href="{% url 'thread-statistic' %}?period=today" class="btn btn-default">Bugun</a>#}
+{#                        <a href="{% url 'thread-statistic' %}?period=last_day" class="btn btn-default">Kechagi</a>#}
+{#                        <a href="{% url 'thread-statistic' %}?period=wekly" class="btn btn-default">Haftalik</a>#}
+{#                        <a href="{% url 'thread-statistic' %}?period=monthly" class="btn btn-default">Oylik</a>#}
+{#                        <a href="{% url 'thread-statistic' %}?period=all" class="btn btn-default">Hammasi</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#            <div class="table-responsive">#}
+{#                <table class="table">#}
+{#                    <thead class="text-center">#}
+{##}
+{#                    <tr>#}
+{#                        <th scope="col">Oqim</th>#}
+{#                        <th scope="col">Mahsulot</th>#}
+{#                        <th scope="col">Tashrif</th>#}
+{#                        <th scope="col">Yangi</th>#}
+{#                        <th scope="col">Dastavkaga tayyor</th>#}
+{#                        <th scope="col">Yetkazilmoqda</th>#}
+{#                        <th scope="col">Yetqazib berildi</th>#}
+{#                        <th scope="col">Telefon ko'tarmadi</th>#}
+{#                        <th scope="col">Bekor qilindi</th>#}
+{#                        <th scope="col">Arxivlandi</th>#}
+{#                    </tr>#}
+{#                    <tr class="bg-info">#}
+{#                        <td> JAMI</td>#}
+{#                        <td></td>#}
+{#                        <td>{{ visit_total }}</td>#}
+{#                        <td>{{ new_total }}</td>#}
+{#                        <td>{{ ready_total }}</td>#}
+{#                        <td>{{ delivering_total }}</td>#}
+{#                        <td>{{ delivered_total }}</td>#}
+{#                        <td>{{ not_call_total }}</td>#}
+{#                        <td>{{ canceled_total }}</td>#}
+{#                        <td>{{ archived_total }}</td>#}
+{#                    </tr>#}
+{#                    </thead>#}
+{##}
+{#                    <tbody class="text-center">#}
+{#                    {% for thread in threads %}#}
+{#                    	<tr>#}
+{#                        <td>{{ thread.name }}</td>#}
+{#                        <td>{{ thread.product__translations__name }}</td>#}
+{#                        <td>{{ thread.visit_count }}</td>#}
+{#                        <td>{{ thread.new_count }}</td>#}
+{#                        <td>{{ thread.ready_count }}</td>#}
+{#                        <td>{{ thread.delivering_count }}</td>#}
+{#                        <td>{{ thread.delivered_count }}</td>#}
+{#                        <td>{{ thread.not_call_count }}</td>#}
+{#                        <td>{{ thread.canceled_count }}</td>#}
+{#                        <td>{{ thread.archived_count }}</td>#}
+{#                    </tr>#}
+{#                    {% endfor %}#}
+{##}
+{##}
+{##}
+{#                    <tr class="bg-info">#}
+{#                        <td> JAMI</td>#}
+{#                        <td></td>#}
+{#                        <td>{{ visit_total }}</td>#}
+{#                        <td>{{ new_total }}</td>#}
+{#                        <td>{{ ready_total }}</td>#}
+{#                        <td>{{ delivering_total }}</td>#}
+{#                        <td>{{ delivered_total }}</td>#}
+{#                        <td>{{ not_call_total }}</td>#}
+{#                        <td>{{ canceled_total }}</td>#}
+{#                        <td>{{ archived_total }}</td>#}
+{#                    </tr>#}
+{#                    </tbody>#}
+{#                </table>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{#{% endblock %}#}
+
+{% extends 'apps/base/base-page.html' %}
+
+{% block body %}
+    <div class="container-fluid px-4">
+        <!-- Header Section -->
+        <div class="header-section mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="page-title">
+                        <i class="fas fa-chart-line me-3"></i>
+                        Oqim Statistikasi
+                    </h1>
+                    <p class="page-subtitle">Oqimlar bo'yicha batafsil hisobot</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="date-info">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span id="current-date"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Period Filter Section -->
+        <div class="filter-section mb-4">
+            <div class="period-filters">
+                <div class="filter-header">
+                    <h6 class="filter-title">
+                        <i class="fas fa-filter me-2"></i>
+                        Vaqt oralig'i
+                    </h6>
+                </div>
+                <div class="filter-buttons">
+                    <a href="{% url 'thread-statistic' %}?period=today"
+                       class="period-btn {% if request.GET.period == 'today' %}active{% endif %}">
+                        <i class="fas fa-sun me-2"></i>
+                        Bugun
+                    </a>
+                    <a href="{% url 'thread-statistic' %}?period=last_day"
+                       class="period-btn {% if request.GET.period == 'last_day' %}active{% endif %}">
+                        <i class="fas fa-moon me-2"></i>
+                        Kechagi
+                    </a>
+                    <a href="{% url 'thread-statistic' %}?period=wekly"
+                       class="period-btn {% if request.GET.period == 'wekly' %}active{% endif %}">
+                        <i class="fas fa-calendar-week me-2"></i>
+                        Haftalik
+                    </a>
+                    <a href="{% url 'thread-statistic' %}?period=monthly"
+                       class="period-btn {% if request.GET.period == 'monthly' %}active{% endif %}">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        Oylik
+                    </a>
+                    <a href="{% url 'thread-statistic' %}?period=all"
+                       class="period-btn {% if request.GET.period == 'all' %}active{% endif %}">
+                        <i class="fas fa-infinity me-2"></i>
+                        Hammasi
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards mb-5">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="summary-card visits">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-number">{{ visit_total }}</h3>
+                            <p class="card-label">Jami Tashriflar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="summary-card orders">
+                        <div class="card-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-number">{{ new_total }}</h3>
+                            <p class="card-label">Yangi Buyurtmalar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="summary-card delivered">
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-number">{{ delivered_total }}</h3>
+                            <p class="card-label">Yetkazildi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="summary-card conversion">
+                        <div class="card-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-number">{% if visit_total > 0 %}{{ delivered_total|floatformat:0 }}%{% else %}0%{% endif %}</h3>
+                            <p class="card-label">Konversiya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Table -->
+        <div class="statistics-table-section">
+            <div class="table-card">
+                <div class="table-header">
+                    <h5 class="table-title">
+                        <i class="fas fa-table me-2"></i>
+                        Batafsil Statistika
+                    </h5>
+                    <div class="table-actions">
+                        <button class="btn btn-outline-primary btn-sm" onclick="exportTable()">
+                            <i class="fas fa-download me-2"></i>
+                            Eksport
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table modern-table">
+                        <thead>
+                            <tr>
+                                <th class="sticky-col">
+                                    <i class="fas fa-stream me-2"></i>
+                                    Oqim
+                                </th>
+                                <th>
+                                    <i class="fas fa-box me-2"></i>
+                                    Mahsulot
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-eye me-2"></i>
+                                    Tashrif
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-plus-circle me-2"></i>
+                                    Yangi
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-clock me-2"></i>
+                                    Tayyor
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-truck me-2"></i>
+                                    Yetkazilmoqda
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    Yetkazildi
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-phone-slash me-2"></i>
+                                    Javob yoq
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-times-circle me-2"></i>
+                                    Bekor qilindi
+                                </th>
+                                <th class="text-center">
+                                    <i class="fas fa-archive me-2"></i>
+                                    Arxivlandi
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Total Row -->
+                            <tr class="total-row">
+                                <td class="sticky-col">
+                                    <div class="total-cell">
+                                        <i class="fas fa-calculator me-2"></i>
+                                        <strong>JAMI</strong>
+                                    </div>
+                                </td>
+                                <td><span class="text-muted">—</span></td>
+                                <td class="text-center">
+                                    <span class="stat-badge visits">{{ visit_total }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="stat-badge new">{{ new_total }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="stat-badge ready">{{ ready_total }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="stat-badge delivering">{{ delivering_total }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="stat-badge delivered">{{ delivered_total }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="stat-badge not-call">{{ not_call_total }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="stat-badge canceled">{{ canceled_total }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="stat-badge archived">{{ archived_total }}</span>
+                                </td>
+                            </tr>
+
+                            <!-- Data Rows -->
+                            {% for thread in threads %}
+                                <tr class="data-row">
+                                    <td class="sticky-col">
+                                        <div class="thread-info">
+                                            <div class="thread-name">{{ thread.name }}</div>
+                                            <div class="thread-meta">
+                                                <i class="fas fa-hashtag me-1"></i>
+                                                ID: {{ thread.id }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="product-info">
+                                            <div class="product-name">{{ thread.product__translations__name }}</div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="stat-number">{{ thread.visit_count }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="stat-number">{{ thread.new_count }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="stat-number">{{ thread.ready_count }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="stat-number">{{ thread.delivering_count }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="stat-number">{{ thread.delivered_count }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="stat-number">{{ thread.not_call_count }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="stat-number">{{ thread.canceled_count }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="stat-number">{{ thread.archived_count }}</span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --visits-color: #4299e1;
+            --orders-color: #48bb78;
+            --delivered-color: #38b2ac;
+            --conversion-color: #ed8936;
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .header-section {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            color: #2d3748;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        .date-info {
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+        }
+
+        .filter-title {
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .period-btn {
+            padding: 12px 24px;
+            background: #f7fafc;
+            color: #4a5568;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .period-btn:hover {
+            background: var(--primary-gradient);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .period-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-light);
+        }
+
+        .summary-cards {
+            margin-bottom: 40px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .summary-card.visits .card-icon {
+            background: var(--visits-color);
+        }
+
+        .summary-card.orders .card-icon {
+            background: var(--orders-color);
+        }
+
+        .summary-card.delivered .card-icon {
+            background: var(--delivered-color);
+        }
+
+        .summary-card.conversion .card-icon {
+            background: var(--conversion-color);
+        }
+
+        .card-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .card-label {
+            color: #718096;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 25px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        .modern-table {
+            margin-bottom: 0;
+        }
+
+        .modern-table th {
+            background: #f8f9fa;
+            border: none;
+            padding: 20px 15px;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.9rem;
+        }
+
+        .modern-table td {
+            border: none;
+            padding: 20px 15px;
+            vertical-align: middle;
+        }
+
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            background: white;
+            z-index: 10;
+            min-width: 200px;
+        }
+
+        .modern-table th.sticky-col {
+            background: #f8f9fa;
+        }
+
+        .total-row {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+        }
+
+        .total-row td {
+            font-weight: 600;
+            border-top: 3px solid #2b6cb0;
+        }
+
+        .total-row .sticky-col {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+        }
+
+        .data-row:hover {
+            background: #f7fafc;
+        }
+
+        .thread-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .thread-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .thread-meta {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .product-name {
+            font-weight: 500;
+            color: #2d3748;
+        }
+
+        .stat-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .stat-badge.visits {
+            background: rgba(66, 153, 225, 0.1);
+            color: #2b6cb0;
+        }
+
+        .stat-badge.new {
+            background: rgba(72, 187, 120, 0.1);
+            color: #2f855a;
+        }
+
+        .stat-badge.ready {
+            background: rgba(237, 137, 54, 0.1);
+            color: #c05621;
+        }
+
+        .stat-badge.delivering {
+            background: rgba(56, 178, 172, 0.1);
+            color: #285e61;
+        }
+
+        .stat-badge.delivered {
+            background: rgba(72, 187, 120, 0.1);
+            color: #2f855a;
+        }
+
+        .stat-badge.not-call {
+            background: rgba(245, 101, 101, 0.1);
+            color: #c53030;
+        }
+
+        .stat-badge.canceled {
+            background: rgba(245, 101, 101, 0.1);
+            color: #c53030;
+        }
+
+        .stat-badge.archived {
+            background: rgba(113, 128, 150, 0.1);
+            color: #4a5568;
+        }
+
+        .stat-number {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 1.1rem;
+        }
+
+        .total-cell {
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 1200px) {
+            .summary-card {
+                padding: 20px;
+            }
+
+            .card-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .card-number {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+            }
+
+            .period-btn {
+                text-align: center;
+                width: 100%;
+            }
+
+            .summary-cards .row {
+                gap: 15px;
+            }
+
+            .table-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .modern-table th,
+            .modern-table td {
+                padding: 10px 8px;
+                font-size: 0.8rem;
+            }
+
+            .sticky-col {
+                min-width: 150px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container-fluid {
+                padding: 0 15px;
+            }
+
+            .header-section,
+            .filter-section {
+                padding: 20px;
+            }
+
+            .summary-card {
+                padding: 15px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .card-number {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date
+            const currentDate = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                weekday: 'long'
+            };
+            document.getElementById('current-date').textContent = currentDate.toLocaleDateString('uz-UZ', options);
+
+            // Export functionality
+            window.exportTable = function() {
+                // Simple export functionality
+                const table = document.querySelector('.modern-table');
+                const rows = [];
+
+                // Get headers
+                const headers = [];
+                table.querySelectorAll('th').forEach(th => {
+                    headers.push(th.textContent.trim());
+                });
+                rows.push(headers.join(','));
+
+                // Get data rows
+                table.querySelectorAll('tbody tr').forEach(tr => {
+                    const row = [];
+                    tr.querySelectorAll('td').forEach(td => {
+                        row.push(td.textContent.trim());
+                    });
+                    rows.push(row.join(','));
+                });
+
+                // Download CSV
+                const csvContent = rows.join('\n');
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'statistika.csv';
+                a.click();
+                window.URL.revokeObjectURL(url);
+            };
+
+            // Add loading states to filter buttons
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.opacity = '0.7';
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Yuklanmoqda...';
+                });
+            });
+
+            // Add smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+{% endblock %}
