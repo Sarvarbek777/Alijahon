@@ -1,4 +1,4 @@
-# 🚀 AlijahonP30 - E-commerce platformasi
+# 🚀 Alijahon - E-commerce platformasi
 
 <div align="center">
   <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
@@ -11,7 +11,7 @@
 
 ## 📖 Loyiha Haqida
 
-**AlijahonP30** — bu zamonaviy e-tijorat platformasi bo'lib, mahsulotlarni onlayn sotish, buyurtmalarni boshqarish va foydalanuvchilar uchun qulay interfeys taqdim etishga mo'ljallangan. Loyiha Django frameworkida qurilgan va to'liq ishlashga tayyor backend va frontend qismlariga ega.
+**Alijahon** — bu zamonaviy e-tijorat platformasi bo'lib, mahsulotlarni onlayn sotish, buyurtmalarni boshqarish va foydalanuvchilar uchun qulay interfeys taqdim etishga mo'ljallangan. Loyiha Django frameworkida qurilgan va to'liq ishlashga tayyor backend va frontend qismlariga ega.
 
 ### 🖥️ Foydalanuvchi Interfeysi (Main Page)
 <div align="center">
